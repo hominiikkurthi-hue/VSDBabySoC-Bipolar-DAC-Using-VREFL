@@ -45,7 +45,7 @@ The main objectives of this task are:
 
 The following diagram shows the main connections between the modules used in the VSDBabySoC project.
 
-![VSDBabySoC Block Diagram](https://github.com/user-attachments/assets/d2daa71b-e9cc-4e34-bb24-65a609234a5a)
+<img width="1633" height="1250" alt="WhatsApp Image 2026-12-06 at 1 26 33 PM" src="https://github.com/user-attachments/assets/d2daa71b-e9cc-4e34-bb24-65a609234a5a" />
 
 ### Block Diagram Explanation
 
@@ -91,7 +91,7 @@ gtkwave output/pre_synth_sim/pre_synth_sim.vcd
 
 ### Original Simulation Waveform
 
-![Original Simulation Waveform](https://github.com/user-attachments/assets/ddba00cb-a53c-449c-9376-876ce5d7a554)
+<img width="959" height="532" alt="taskwaveform1" src="https://github.com/user-attachments/assets/ddba00cb-a53c-449c-9376-876ce5d7a554" />
 
 **Observation:**
 
@@ -298,13 +298,14 @@ Both codes are equally close to zero.
 
 The following images show the calculations I performed before running the modified simulation.
 
-![Calculation 1](https://github.com/user-attachments/assets/41ad9c3b-fa57-48b6-88c2-11cb1eb63ea7)
+<img width="982" height="1600" alt="image" src="https://github.com/user-attachments/assets/41ad9c3b-fa57-48b6-88c2-11cb1eb63ea7" />
 
-![Calculation 2](https://github.com/user-attachments/assets/e0c5bc3f-f615-43a4-9a63-daf1eff38f51)
+<img width="982" height="1601" alt="image" src="https://github.com/user-attachments/assets/e0c5bc3f-f615-43a4-9a63-daf1eff38f51" />
 
-![Calculation 3](https://github.com/user-attachments/assets/936d7a30-3ccf-4d11-9748-11b2a282d295)
+<img width="988" height="1601" alt="image" src="https://github.com/user-attachments/assets/936d7a30-3ccf-4d11-9748-11b2a282d295" />
 
-![Calculation 4](https://github.com/user-attachments/assets/52d70054-c011-4fa5-81d3-2cef6b8d05ff)
+<img width="974" height="1601" alt="image" src="https://github.com/user-attachments/assets/52d70054-c011-4fa5-81d3-2cef6b8d05ff" />
+
 
 ## 7. Step 4 – Think and Answer
 
@@ -411,7 +412,8 @@ The following signals were checked:
 
 ### Modified Simulation Waveform
 
-![Modified DAC Simulation](https://github.com/user-attachments/assets/d49c5b71-bc51-47c3-a3ec-ffc5ecff46a1)
+<img width="959" height="538" alt="taskwaveform2" src="https://github.com/user-attachments/assets/d49c5b71-bc51-47c3-a3ec-ffc5ecff46a1" />
+
 
 ### 8.4 Simulation Log
 
@@ -422,11 +424,11 @@ VCD info: dumpfile pre_synth_sim.vcd opened for output.
 src/module/testbench.v:63: $finish called at 84999000 (1ps)
 ```
 
-![Simulation Log](https://github.com/user-attachments/assets/c6d55536-ec19-4cfa-8d3e-127e700a924f)
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/c6d55536-ec19-4cfa-8d3e-127e700a924f" />
 
 ### Additional Waveform Observation
 
-![Additional Simulation Waveform](https://github.com/user-attachments/assets/3f52cc28-2c4e-4f98-9f95-527682b3542a)
+<img width="957" height="536" alt="taskwave3" src="https://github.com/user-attachments/assets/3f52cc28-2c4e-4f98-9f95-527682b3542a" />
 
 ## 9. Prediction vs Simulation
 
@@ -470,45 +472,6 @@ uut.dac.VREFH
 
 The original simulation waveform should be used to confirm the value.
 
-**Observed VREFH value:** [Enter the actual value from the original simulation]
-
-This check helps identify whether the original reference voltage connection is working as expected.
-
-## 11. Files Included in This Repository
-
-The repository contains the project source files, calculations and simulation evidence.
-
-```text
-VSDBabySoC-Bipolar-DAC-Using-VREFL/
-│
-├── README.md
-│
-├── src/
-│   ├── module/
-│   │   ├── avsddac.v
-│   │   ├── vsdbabysoc.v
-│   │   ├── testbench.v
-│   │   └── other original source files
-│   │
-│   ├── include/
-│   │   └── original include files
-│   │
-│   └── other original project files
-│
-├── calculations/
-│   └── theoretical_calculations.jpg
-│
-├── block_diagram/
-│   └── block_diagram.jpg
-│
-├── simulation/
-│   ├── baseline_waveform.png
-│   ├── modified_waveform.png
-│   ├── simulation_log.png
-│   └── additional_waveform.png
-│
-└── Makefile
-```
 
 All the required original project files and dependencies should be included so that the simulation can be run again without missing files.
 
