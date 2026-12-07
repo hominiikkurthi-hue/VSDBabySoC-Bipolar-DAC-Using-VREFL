@@ -45,7 +45,7 @@ The main objectives of this task are:
 
 The following diagram shows the main connections between the modules used in the VSDBabySoC project.
 
-<img width="1633" height="1250" alt="WhatsApp Image 2026-12-06 at 1 26 33 PM" src="https://github.com/user-attachments/assets/d2daa71b-e9cc-4e34-bb24-65a609234a5a" />
+</img width="1633" height="1250" alt="WhatsApp Image 2026-12-06 at 1 26 33 PM" src="https://github.com/user-attachments/assets/d2daa71b-e9cc-4e34-bb24-65a609234a5a" />
 
 ### Block Diagram Explanation
 
