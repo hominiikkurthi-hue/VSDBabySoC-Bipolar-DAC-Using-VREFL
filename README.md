@@ -1,5 +1,5 @@
 # VSDBabySoC-Bipolar-DAC-Using-VREFL
-# TASK 07 – Bipolar DAC Using VREFL
+
 
 ## Project Details
 
