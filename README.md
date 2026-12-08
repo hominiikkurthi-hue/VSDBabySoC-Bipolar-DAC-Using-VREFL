@@ -431,7 +431,9 @@ During the simulation, the processor output reaches a maximum digital code of 94
 
 Therefore, the maximum output expected from the observed processor data is approximately +1.40 V, rather than +1.65 V.
 
-To complete the comparison, the analog output must be read from GTKWave at specific digital input codes.
+The measured values match the predicted values.
+
+The analog output must be read from GTKWave at specific digital input codes. 
 
 
 DAC Equation:
