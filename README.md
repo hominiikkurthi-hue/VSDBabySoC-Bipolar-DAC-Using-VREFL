@@ -273,8 +273,9 @@ Both codes are equally close to zero.
 | Digital input range | 0–1023 |
 | Reference voltage range | 3.3 V |
 | LSB size | 3.2258 mV |
-| Minimum theoretical output | -1.65 V |
-| Maximum theoretical output | +1.40 V |
+| Minimum theoretical output (D = 0) | -1.65 V |
+| Maximum theoretical output (D = 1023) | +1.65 V |
+| Maximum output reached by this program (D = 946) | +1.4016 V (≈ +1.40 V) |
 | Output at code 511 | -1.6129 mV |
 | Output at code 512 | +1.6129 mV |
 
