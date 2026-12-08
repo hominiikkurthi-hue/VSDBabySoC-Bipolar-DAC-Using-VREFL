@@ -125,7 +125,7 @@ The lower reference voltage is included in the calculation so that the output ca
 I restored the `VREFL` input in the top-level module and connected it to the DAC instance.
 
 ```verilog
-avsddac avsddac (
+avsddac dac (
     .OUT(OUT),
     .D(RV_TO_DAC),
     .VREFH(VREFH),
@@ -310,7 +310,7 @@ I checked `uut.dac.VREFL` in the original design using GTKWave. Its value is **0
 <img width="959" height="529" alt="image" src="https://github.com/user-attachments/assets/6f42b8dd-1c15-4250-bf58-b73556c94bb6" />
 
 
-So the original DAC used VREFL = 0 V. Its output was unipolar (0 V to VREFH).
+So the original DAC used VREFL = 0 V. Its output was unipolar (0 V to 3.3V).
 
 this is only how the simulator works. On real hardware, an unconnected analog pin is not automatically 0 V. It would be floating.
 
@@ -415,6 +415,11 @@ src/module/testbench.v:63: $finish called at 84999000 (1ps)
 ```
 <img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/63219f29-490d-4974-bf65-3102cc47d066" />
 
+**VREFH Value in the Original Simulation**
+
+<img width="955" height="533" alt="image" src="https://github.com/user-attachments/assets/04dbb2aa-81ba-497b-b3b8-3f61be5d98df" />
+
+
 
 ## 9. Prediction vs Simulation
 
@@ -468,7 +473,7 @@ This check helps to identify how the reference voltage is passed from the top-le
 
 - Declared signal in the original design: 1-bit wire.
 - Reference voltage driven by the testbench: 3.3 V.
-- Actual value received by the DAC: [Enter the value observed in the original simulation].
+- Actual value received by the DAC: 1V.
 
 This shows why the reference voltage declaration and connection must be checked carefully when working with analog signals in Verilog.
 
