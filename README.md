@@ -298,6 +298,7 @@ The following images show the calculations I performed before running the modifi
 <img width="982" height="1601" alt="image" src="https://github.com/user-attachments/assets/d0e0b0dc-3529-43a1-885e-a616afa2715b" />
 
 <img width="988" height="1601" alt="image" src="https://github.com/user-attachments/assets/7ce979f2-8763-4043-8ebb-3ef651ffdc7f" />
+<img width="974" height="1601" alt="image" src="https://github.com/user-attachments/assets/ed8a578d-8218-4548-b80c-762b2db52149" />
 
 
 
