@@ -442,8 +442,8 @@ DAC Equation:
 |:---:|---:|---:|---:|
 | 000 | 0 | -1.6500 | -1.6500 |
 | 00F | 15 | -1.6016 | -1.6016 |
-| 0BE | 190 | -1.0370 | -1.0371 |
-| 3B2 | 946 | +1.4006 | +1.4016 |
+| 0BE | 190 | -1.0370 | -1.0370 |
+| 3B2 | 946 | +1.4016 | +1.4016 |
 
 The theoretical values and measured values can then be compared to check whether the DAC output follows the expected equation.
 
