@@ -400,7 +400,9 @@ The following signals were checked:
 
 ### Modified Simulation Waveform
 
-<img width="959" height="538" alt="taskwaveform2" src="https://github.com/user-attachments/assets/d49c5b71-bc51-47c3-a3ec-ffc5ecff46a1" />
+<img width="959" height="538" alt="taskwaveform2" src="https://github.com/user-attachments/assets/0e3b0d50-e18f-47ac-ab64-ab19a8e1dba5" />
+
+<img width="957" height="536" alt="taskwave3" src="https://github.com/user-attachments/assets/38af20bf-d789-46cc-84a0-fa841b6f3f89" />
 
 
 ### 8.4 Simulation Log
@@ -411,8 +413,9 @@ The simulation completed with the following terminal output:
 VCD info: dumpfile pre_synth_sim.vcd opened for output.
 src/module/testbench.v:63: $finish called at 84999000 (1ps)
 ```
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/63219f29-490d-4974-bf65-3102cc47d066" />
 
-<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/c6d55536-ec19-4cfa-8d3e-127e700a924f" />
+
 
 ### Additional Waveform Observation
 
