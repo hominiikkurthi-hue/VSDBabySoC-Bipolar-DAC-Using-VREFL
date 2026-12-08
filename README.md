@@ -236,19 +236,27 @@ OUT = -1.65 + (0 / 1023) × 3.3
 
 OUT = **-1.65 V**
 
-### Maximum output reached by this program
+### 6.7 Maximum Output Voltage
 
-The processor never sends code 1023. The register r17 peaks at 946, so the
-highest code reaching the DAC is D = 946.
+**DAC theoretical maximum (D = 1023):**
+
+OUT = -1.65 + (1023 / 1023) × 3.3
+
+OUT = **+1.65 V**
+
+**Maximum reached by this program (D = 946):**
+
+The processor never sends code 1023. The register r17 peaks at 946, so the highest code reaching the DAC is D = 946.
 
 OUT = -1.65 + (946 / 1023) × 3.3
+
 OUT = -1.65 + 3.0516
-OUT ≈ +1.40 V
 
-So the real maximum output in this simulation is about +1.40 V.
-+1.65 V is only the DAC's theoretical limit if code 1023 were applied.
+OUT ≈ **+1.4016 V (about +1.40 V)**
 
-### 6.9 Digital Codes Closest to 0 V
+So the real maximum output of this simulation is about +1.40 V. The +1.65 V value is only the DAC's theoretical limit if code 1023 were applied.
+
+### 6.8 Digital Codes Closest to 0 V
 
 The two middle codes are 511 and 512.
 
@@ -266,7 +274,7 @@ OUT ≈ **+1.6129 mV**
 
 Both codes are equally close to zero.
 
-### 6.10 Calculation Summary
+### 6.9 Calculation Summary
 
 | Parameter | Calculated Value |
 |---|---:|
