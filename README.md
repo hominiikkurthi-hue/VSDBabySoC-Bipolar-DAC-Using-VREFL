@@ -415,9 +415,7 @@ src/module/testbench.v:63: $finish called at 84999000 (1ps)
 ```
 <img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/63219f29-490d-4974-bf65-3102cc47d066" />
 
-**VREFH Value in the Original Simulation**
 
-<img width="955" height="533" alt="image" src="https://github.com/user-attachments/assets/04dbb2aa-81ba-497b-b3b8-3f61be5d98df" />
 
 
 
@@ -457,27 +455,22 @@ As the digital input increases, the DAC output voltage also increases. The maxim
 
 In the original VSDBabySoC design, the `VREFH` signal was declared as a 1-bit wire. However, the testbench drives the reference voltage as 3.3 V.
 
-A 1-bit wire cannot represent an analog voltage of 3.3 V directly. It can only represent a digital logic value (0 or 1).
-
-To understand what value actually reaches the DAC, I checked the internal signal `uut.dac.VREFH` in the original simulation.
-
-The internal signal was checked using the following hierarchy:
-
-```verilog
-uut.dac.VREFH
-```
-
-This check helps to identify how the reference voltage is passed from the top-level module to the DAC.
+To find what value actually reaches the DAC, I checked the internal signal `uut.dac.VREFH` in the original simulation.
 
 **Observation:**
 
 - Declared signal in the original design: 1-bit wire.
 - Reference voltage driven by the testbench: 3.3 V.
-- Actual value received by the DAC: 1V.
+- Actual value received by the DAC: 3.3 V.
 
-This shows why the reference voltage declaration and connection must be checked carefully when working with analog signals in Verilog.
+A 1-bit wire is meant only for logic values, but 3.3 V still reached the DAC in this Icarus Verilog simulation. Other tools may behave differently.
 
-In the modified design, the reference voltage ports are declared as `real` so that the DAC can receive the intended analog reference values.
+In the modified design, the reference voltage ports are declared as `real` so that the DAC receives the intended analog values
+
+**VREFH Value in the Original Simulation**
+
+<img width="955" height="533" alt="image" src="https://github.com/user-attachments/assets/04dbb2aa-81ba-497b-b3b8-3f61be5d98df" />
+
 
 ## 11. Conclusion
 
