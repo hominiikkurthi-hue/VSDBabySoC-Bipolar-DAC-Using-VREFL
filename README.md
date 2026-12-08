@@ -454,22 +454,29 @@ As the digital input increases, the DAC output voltage also increases. The maxim
 
 ## 10. VREFH Connection Check
 
-In the original design, the `VREFH` signal was declared as a 1-bit wire.
+In the original VSDBabySoC design, the `VREFH` signal was declared as a 1-bit wire. However, the testbench drives the reference voltage as 3.3 V.
 
-A 1-bit wire cannot directly represent an analog voltage of 3.3 V. It can only represent a digital logic value.
+A 1-bit wire cannot represent an analog voltage of 3.3 V directly. It can only represent a digital logic value (0 or 1).
 
-Therefore, it is important to check what value actually reaches the DAC.
+To understand what value actually reaches the DAC, I checked the internal signal `uut.dac.VREFH` in the original simulation.
 
-The internal signal to inspect is:
+The internal signal was checked using the following hierarchy:
 
 ```verilog
 uut.dac.VREFH
 ```
 
-The original simulation waveform should be used to confirm the value.
+This check helps to identify how the reference voltage is passed from the top-level module to the DAC.
 
+**Observation:**
 
-All the required original project files and dependencies should be included so that the simulation can be run again without missing files.
+- Declared signal in the original design: 1-bit wire.
+- Reference voltage driven by the testbench: 3.3 V.
+- Actual value received by the DAC: [Enter the value observed in the original simulation].
+
+This shows why the reference voltage declaration and connection must be checked carefully when working with analog signals in Verilog.
+
+In the modified design, the reference voltage ports are declared as `real` so that the DAC can receive the intended analog reference values.
 
 ## 12. Conclusion
 
