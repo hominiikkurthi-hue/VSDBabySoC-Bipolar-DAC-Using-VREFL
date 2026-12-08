@@ -235,21 +235,17 @@ OUT = -1.65 + (0 / 1023) × 3.3
 
 OUT = **-1.65 V**
 
-### 6.7 Maximum Output Reached by the Processor
+### Maximum output reached by this program
 
-The maximum observed digital input is:
-
-D = 946
-
-Using the DAC equation:
+The processor never sends code 1023. The register r17 peaks at 946, so the
+highest code reaching the DAC is D = 946.
 
 OUT = -1.65 + (946 / 1023) × 3.3
-
 OUT = -1.65 + 3.0516
+OUT ≈ +1.40 V
 
-OUT ≈ **+1.40 V**
-
-Therefore, the maximum output corresponding to the observed processor code is approximately +1.40 V.
+So the real maximum output in this simulation is about +1.40 V.
++1.65 V is only the DAC's theoretical limit if code 1023 were applied.
 
 ### 6.9 Digital Codes Closest to 0 V
 
@@ -420,6 +416,8 @@ src/module/testbench.v:63: $finish called at 84999000 (1ps)
 
 ## 9. Prediction vs Simulation
 
+For the codes this program actually sends, the DAC output should vary from about -1.65 V up to about +1.40 V (code 946). It does not reach +1.65 V, because code 1023 is never applied.
+
 The theoretical output is calculated using:
 
 OUT = -1.65 + (D / 1023) × 3.3
@@ -430,7 +428,6 @@ Therefore, the maximum output expected from the observed processor data is appro
 
 To complete the comparison, the analog output must be read from GTKWave at specific digital input codes.
 
-DAC Equation:
 
 DAC Equation:
 
@@ -444,7 +441,6 @@ DAC Equation:
 | 1FF | 511 | -0.0016129 | -0.0016129 |
 | 200 | 512 | +0.0016129 | +0.0016129 |
 | 3B2 | 946 | +1.4006 | +1.4006 |
-
 
 The theoretical values and measured values can then be compared to check whether the DAC output follows the expected equation.
 
