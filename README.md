@@ -161,12 +161,13 @@ Before checking the modified waveform, I calculated the expected DAC output valu
 ### 6.1 Given Specifications
 
 | Parameter | Value |
-|---|---:|
+|---|---|
 | DAC resolution | 10 bits |
 | VREFH | +1.65 V |
 | VREFL | -1.65 V |
 | Minimum digital code | 0 |
-| Maximum digital code | 946 |
+| Maximum DAC code | 1023 |
+| Maximum code sent by this program | 946 |
 | Reference voltage range | 3.3 V |
 
 ### 6.2 Number of Digital Levels
@@ -296,23 +297,14 @@ The following images show the calculations I performed before running the modifi
 
 ### Q1. In the original design, VREFL is left unconnected. What value does the DAC actually see?
 
-In the original design, the `VREFL` connection is not connected at the top level.
+I checked `uut.dac.VREFL` in the original design using GTKWave. Its value is **0 V**.
 
-To find the actual value received by the DAC, I need to check the internal signal:
+<img width="959" height="529" alt="image" src="https://github.com/user-attachments/assets/6f42b8dd-1c15-4250-bf58-b73556c94bb6" />
 
-```verilog
-uut.dac.VREFL
-```
 
-The value must be observed in the original simulation rather than assuming that it is automatically zero.
+So the original DAC used VREFL = 0 V. Its output was unipolar (0 V to VREFH).
 
-**Original simulation result:**
-
-- Value of `uut.dac.VREFL`: [Enter the actual value observed in GTKWave or the simulator]
-
-If the DAC receives 0 V, its output range will depend on the upper reference voltage and will be unipolar.
-
-An unconnected physical analog input should not be assumed to be grounded.
+this is only how the simulator works. On real hardware, an unconnected analog pin is not automatically 0 V. It would be floating.
 
 ### Q2. Is this offset-binary coding?
 
@@ -321,11 +313,12 @@ Yes. The DAC uses an unsigned 10-bit digital input and maps the input codes acro
 Some important codes are:
 
 | Digital Code | Expected Output |
-|---|---:|
+|---|---|
 | 0 | -1.65 V |
 | 511 | -1.6129 mV |
 | 512 | +1.6129 mV |
-| 1023 | +1.40 V |
+| 946 (program maximum) | +1.4016 V |
+| 1023 (DAC maximum) | +1.65 V |
 
 This is an offset-binary style mapping because the middle digital codes represent voltages close to zero.
 
