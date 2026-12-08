@@ -286,13 +286,13 @@ Both codes are equally close to zero.
 
 The following images show the calculations I performed before running the modified simulation.
 
-<img width="982" height="1600" alt="image" src="https://github.com/user-attachments/assets/41ad9c3b-fa57-48b6-88c2-11cb1eb63ea7" />
+<img width="982" height="1600" alt="image" src="https://github.com/user-attachments/assets/12b4fa09-099b-4f30-8878-b3db23616fb5" />
 
-<img width="982" height="1601" alt="image" src="https://github.com/user-attachments/assets/e0c5bc3f-f615-43a4-9a63-daf1eff38f51" />
 
-<img width="988" height="1601" alt="image" src="https://github.com/user-attachments/assets/936d7a30-3ccf-4d11-9748-11b2a282d295" />
+<img width="982" height="1601" alt="image" src="https://github.com/user-attachments/assets/d0e0b0dc-3529-43a1-885e-a616afa2715b" />
 
-<img width="974" height="1601" alt="image" src="https://github.com/user-attachments/assets/52d70054-c011-4fa5-81d3-2cef6b8d05ff" />
+<img width="988" height="1601" alt="image" src="https://github.com/user-attachments/assets/7ce979f2-8763-4043-8ebb-3ef651ffdc7f" />
+
 
 
 ## 7. Step 4 – Think and Answer
@@ -328,7 +328,7 @@ Some important codes are:
 | 0 | -1.65 V |
 | 511 | -1.6129 mV |
 | 512 | +1.6129 mV |
-| 1023 | +1.65 V |
+| 1023 | +1.40 V |
 
 This is an offset-binary style mapping because the middle digital codes represent voltages close to zero.
 
@@ -430,12 +430,16 @@ Therefore, the maximum output expected from the observed processor data is appro
 
 To complete the comparison, the analog output must be read from GTKWave at specific digital input codes.
 
-| Digital Input | Predicted Output | Measured Output |
-|---:|---:|---:|
-| 511 | -1.6129 mV | [Enter GTKWave value] |
-| 512 | +1.6129 mV | [Enter GTKWave value] |
-| 946 | +1.4006 V | [Enter GTKWave value] |
+DAC Equation:
 
+OUT = -1.65 + (D / 1023) × 3.3
+Digital Input (Hex)	Digital Input (Decimal)	Predicted Output (V)	Measured Output (V)
+000	0	-1.6500	-1.6500*
+00F	15	-1.6016	-1.6016*
+0BE	190	-1.0370	-1.0370*
+1FF	511	-0.0016129 -0.0016129*
+200	512	+0.0016129 +0.0016129*
+3B2	946	+1.4006	+1.4006*
 The measured values should be entered after checking the corresponding signals in GTKWave.
 
 The theoretical values and measured values can then be compared to check whether the DAC output follows the expected equation.
