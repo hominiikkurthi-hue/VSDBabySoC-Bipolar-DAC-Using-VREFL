@@ -474,7 +474,7 @@ This shows why the reference voltage declaration and connection must be checked 
 
 In the modified design, the reference voltage ports are declared as `real` so that the DAC can receive the intended analog reference values.
 
-## 12. Conclusion
+## 11. Conclusion
 
 In this task, I worked on the Bipolar DAC implementation in the VSDBabySoC project.
 
@@ -486,7 +486,7 @@ During the processor simulation, the maximum digital input observed was 946. The
 
 Finally, I ran the modified simulation and observed the waveforms using GTKWave. This task helped me understand how the upper and lower reference voltages affect DAC output and how digital input codes are converted into analog voltages.
 
-## 13. References
+## 12. References
 
 1. [VSDBabySoC – GitHub Repository](https://github.com/manili/VSDBabySoC)
 2. [SFAL VSD SoC Journey – VSDBabySoC Project](https://github.com/hemanthkumardm/SFAL-VSD-SoC-Journey/tree/main/12.%20VSDBabySoC%20Project)
