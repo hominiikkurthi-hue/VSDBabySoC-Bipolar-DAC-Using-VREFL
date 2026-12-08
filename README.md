@@ -404,6 +404,8 @@ The following signals were checked:
 
 <img width="957" height="536" alt="taskwave3" src="https://github.com/user-attachments/assets/38af20bf-d789-46cc-84a0-fa841b6f3f89" />
 
+<img width="959" height="523" alt="image" src="https://github.com/user-attachments/assets/64897e9c-87d6-4428-8da1-6e6dd75d21b7" />
+
 
 ### 8.4 Simulation Log
 
@@ -415,11 +417,6 @@ src/module/testbench.v:63: $finish called at 84999000 (1ps)
 ```
 <img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/63219f29-490d-4974-bf65-3102cc47d066" />
 
-
-
-### Additional Waveform Observation
-
-<img width="957" height="536" alt="taskwave3" src="https://github.com/user-attachments/assets/3f52cc28-2c4e-4f98-9f95-527682b3542a" />
 
 ## 9. Prediction vs Simulation
 
