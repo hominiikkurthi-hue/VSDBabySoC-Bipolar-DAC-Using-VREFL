@@ -1,62 +1,42 @@
+
 module avsddac (
-   OUT,
-   D,
-   VREFH,
-   VREFL
+    OUT,
+    D,
+    VREFH,
+    VREFL
 );
 
-   output      OUT;
-   input [9:0] D;
-   input       VREFH;
-   input       VREFL;
-   
+    output wire real OUT;
+    input [9:0] D;
+    input real VREFH;
+    input real VREFL;
 
-   reg  real OUT;
-   wire real VREFL;
-   wire real VREFH;
+    real OUT_reg;
+    real NaN;
 
-   real NaN;
-   wire EN;
+    wire EN;
+    wire [10:0] Dext;
 
-   wire [10:0] Dext;	// unsigned extended
+    assign Dext = {1'b0, D};
+    assign EN = 1'b1;
 
-   assign Dext = {1'b0, D};
-   assign EN = 1;
+    assign OUT = OUT_reg;
 
-   initial begin
-      NaN = 0.0 / 0.0;
-      if (EN == 1'b0) begin
-         OUT <= 0.0;
-      end
-      else if (VREFH == NaN) begin
-         OUT <= NaN;
-      end
-      else if (VREFL == NaN) begin
-         OUT <= NaN;
-      end
-      else if (EN == 1'b1) begin
-         OUT <= VREFL + ($itor(Dext) / 1023.0) * (VREFH - VREFL);
-      end
-      else begin
-         OUT <= NaN;
-      end
-   end
+    initial begin
+        OUT_reg = 0.0;
+        NaN = 0.0 / 0.0;
+    end
 
-   always @(D or EN or VREFH or VREFL) begin
-      if (EN == 1'b0) begin
-         OUT <= 0.0;
-      end
-      else if (VREFH == NaN) begin
-         OUT <= NaN;
-      end
-      else if (VREFL == NaN) begin
-         OUT <= NaN;
-      end
-      else if (EN == 1'b1) begin
-         OUT <= VREFL + ($itor(Dext) / 1023.0) * (VREFH - VREFL);
-      end
-      else begin
-         OUT <= NaN;
-      end
-   end
+    always @(D or VREFH or VREFL) begin
+        if (EN == 1'b0) begin
+            OUT_reg = 0.0;
+        end
+        else begin
+            OUT_reg = VREFL +
+                      ($itor(Dext) / 1023.0) *
+                      (VREFH - VREFL);
+        end
+    end
+
 endmodule
+
