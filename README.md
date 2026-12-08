@@ -92,7 +92,8 @@ gtkwave output/pre_synth_sim/pre_synth_sim.vcd
 
 ### Original Simulation Waveform
 
-<img width="959" height="532" alt="taskwaveform1" src="https://github.com/user-attachments/assets/ddba00cb-a53c-449c-9376-876ce5d7a554" />
+<img width="959" height="532" alt="taskwaveform1" src="https://github.com/user-attachments/assets/8253118f-583a-4b29-b3f2-e37cf17a9ea1" />
+
 
 **Observation:**
 
@@ -165,7 +166,7 @@ Before checking the modified waveform, I calculated the expected DAC output valu
 | VREFH | +1.65 V |
 | VREFL | -1.65 V |
 | Minimum digital code | 0 |
-| Maximum digital code | 1023 |
+| Maximum digital code | 946 |
 | Reference voltage range | 3.3 V |
 
 ### 6.2 Number of Digital Levels
@@ -234,19 +235,7 @@ OUT = -1.65 + (0 / 1023) × 3.3
 
 OUT = **-1.65 V**
 
-### 6.7 Maximum Theoretical Output Voltage
-
-At digital input D = 1023:
-
-OUT = -1.65 + (1023 / 1023) × 3.3
-
-OUT = **+1.65 V**
-
-This is the theoretical full-scale output of the DAC.
-
-However, during the processor simulation, the maximum digital code observed was 946. Therefore, the processor does not reach the full-scale code of 1023 in the observed simulation.
-
-### 6.8 Maximum Output Reached by the Processor
+### 6.7 Maximum Output Reached by the Processor
 
 The maximum observed digital input is:
 
@@ -289,9 +278,7 @@ Both codes are equally close to zero.
 | Reference voltage range | 3.3 V |
 | LSB size | 3.2258 mV |
 | Minimum theoretical output | -1.65 V |
-| Maximum theoretical output | +1.65 V |
-| Maximum observed processor code | 946 |
-| Output at code 946 | Approximately +1.40 V |
+| Maximum theoretical output | +1.40 V |
 | Output at code 511 | -1.6129 mV |
 | Output at code 512 | +1.6129 mV |
 
