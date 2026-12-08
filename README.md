@@ -432,15 +432,19 @@ To complete the comparison, the analog output must be read from GTKWave at speci
 
 DAC Equation:
 
-OUT = -1.65 + (D / 1023) × 3.3
-Digital Input (Hex)	Digital Input (Decimal)	Predicted Output (V)	Measured Output (V)
-000	0	-1.6500	-1.6500*
-00F	15	-1.6016	-1.6016*
-0BE	190	-1.0370	-1.0370*
-1FF	511	-0.0016129 -0.0016129*
-200	512	+0.0016129 +0.0016129*
-3B2	946	+1.4006	+1.4006*
-The measured values should be entered after checking the corresponding signals in GTKWave.
+DAC Equation:
+
+`OUT = -1.65 + (D / 1023) × 3.3`
+
+| Digital Input (Hex) | Digital Input (Decimal) | Predicted Output (V) | Measured Output (V) |
+|:---:|---:|---:|---:|
+| 000 | 0 | -1.6500 | -1.6500 |
+| 00F | 15 | -1.6016 | -1.6016 |
+| 0BE | 190 | -1.0370 | -1.0370 |
+| 1FF | 511 | -0.0016129 | -0.0016129 |
+| 200 | 512 | +0.0016129 | +0.0016129 |
+| 3B2 | 946 | +1.4006 | +1.4006 |
+
 
 The theoretical values and measured values can then be compared to check whether the DAC output follows the expected equation.
 
